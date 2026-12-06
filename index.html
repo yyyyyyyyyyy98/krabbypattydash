@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krabby Patty Dash — 3D Undersea Race</title>
+<style>
+:root{
+ --ocean:#061b4a;--deep:#082c68;--aqua:#29d7e8;--foam:#c8fbff;--coral:#ff7b75;
+ --yellow:#ffe56a;--pink:#ff91c8;--green:#76edaa;--ink:#10345a;--cream:#fff6d8;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#fff;background:
+ radial-gradient(ellipse at 18% 12%,#1d77a7 0,transparent 30%),
+ radial-gradient(ellipse at 85% 25%,#175a91 0,transparent 28%),
+ linear-gradient(180deg,#0c3978 0%,#061a48 70%,#03112f 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(circle at 10% 25%,#bafaff 0 2px,transparent 3px),radial-gradient(circle at 80% 70%,#bafaff 0 3px,transparent 4px),radial-gradient(circle at 55% 18%,#bafaff 0 2px,transparent 3px);background-size:190px 170px,260px 220px,330px 240px}
+.bubble{position:fixed;bottom:-80px;border:2px solid #b9faff66;border-radius:50%;background:#b8faff12;animation:float 12s linear infinite;pointer-events:none}
+.b1{width:26px;height:26px;left:8%;animation-delay:0s}.b2{width:14px;height:14px;left:28%;animation-delay:4s}.b3{width:38px;height:38px;left:73%;animation-delay:2s}.b4{width:20px;height:20px;left:91%;animation-delay:6s}
+@keyframes float{to{transform:translateY(-115vh) translateX(35px);opacity:0}}
+header{max-width:1220px;margin:auto;padding:20px 22px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#fff18a,#ffb83d);display:grid;place-items:center;font-size:30px;box-shadow:0 7px 0 #bd692a,0 12px 22px #0005;transform:rotate(-5deg)}
+.brand h1{font-size:clamp(20px,4vw,32px);line-height:1;margin:0;font-weight:1000;letter-spacing:.5px;text-shadow:0 3px 0 #05265b}.brand small{display:block;color:#baf8ff;font-size:11px;letter-spacing:2px;margin-top:6px;font-weight:800}
+.pill{border:1px solid #9af6ff55;background:#0a3169cc;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:800;color:#d9fcff;box-shadow:inset 0 1px #ffffff25}
+main{max-width:1220px;margin:0 auto;padding:14px 22px 50px}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:stretch}
+.panel{background:linear-gradient(145deg,#174b86eF,#08285beF);border:1px solid #8deeff55;border-radius:28px;box-shadow:0 12px 0 #03183e,0 22px 35px #0005,inset 0 2px #ffffff25;overflow:hidden}
+.intro{padding:28px;position:relative;min-height:320px}
+.kicker{display:inline-flex;gap:8px;align-items:center;background:#ffdf65;color:#603b12;padding:8px 13px;border-radius:999px;font-size:11px;font-weight:1000;letter-spacing:1px;box-shadow:0 4px 0 #c17b2a}
+.intro h2{font-size:clamp(34px,5.4vw,64px);line-height:.94;margin:20px 0 12px;font-weight:1000;letter-spacing:-2px;text-shadow:0 5px 0 #04214e,0 9px 15px #0005}
+.intro h2 span{color:#ffe46b}.intro p{max-width:520px;color:#d2f7ff;line-height:1.6;margin:0;font-weight:600}
+.scene{min-height:320px;position:relative;display:grid;place-items:center;perspective:800px;background:radial-gradient(ellipse at 50% 75%,#1b9eb4 0,#0b4c82 48%,#09285c 100%)}
+.sunbeam{position:absolute;top:-60px;left:25%;width:180px;height:400px;background:#b9ffff14;transform:rotate(22deg);filter:blur(8px)}
+.seabed{position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#e7ca7a,#b9874b);clip-path:polygon(0 25%,12% 5%,24% 25%,42% 0,57% 28%,74% 8%,88% 25%,100% 5%,100% 100%,0 100%)}
+.coral{position:absolute;bottom:50px;font-size:54px;filter:drop-shadow(0 7px 0 #06234a55)}.c1{left:7%;transform:rotate(-15deg)}.c2{right:7%;font-size:64px;transform:rotate(12deg)}
+.pineapple{position:absolute;right:18%;bottom:66px;font-size:64px;filter:drop-shadow(0 9px 0 #05244d88)}
+.race-platform{position:relative;width:82%;height:140px;transform:rotateX(55deg) rotateZ(-10deg);transform-style:preserve-3d;margin-top:70px}
+.track{position:absolute;inset:0;border-radius:20px;background:repeating-linear-gradient(90deg,#f7d58c 0 70px,#f1c16f 70px 140px);border:7px solid #b77d42;box-shadow:0 16px 0 #774622,0 22px 25px #0007}
+.track:after{content:"";position:absolute;inset:12px;border:3px dashed #fff8;border-radius:10px}
+.track-runner{position:absolute;top:-35px;left:22%;font-size:65px;transform:rotateX(-55deg) rotateZ(10deg);filter:drop-shadow(0 10px 0 #082b5555);animation:runbob .55s infinite alternate}
+@keyframes runbob{to{transform:translateY(-9px) rotateX(-55deg) rotateZ(10deg)}}
+.finish{position:absolute;right:-35px;top:-35px;font-size:50px;transform:rotateX(-55deg) rotateZ(10deg);filter:drop-shadow(0 5px 0 #05244d)}
+.actions{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.actions h3{font-size:22px;margin:0 0 2px}.muted{color:#b8eaf4;font-size:13px;line-height:1.5}
+label{font-size:12px;font-weight:900;color:#c9f8ff;display:block;margin:7px 0}
+input,select{width:100%;padding:14px 15px;border:2px solid #6ddde7;border-radius:14px;background:#f5ffff;color:#11385a;font:700 15px inherit;outline:none}
+input:focus,select:focus{border-color:#ffe46b;box-shadow:0 0 0 4px #ffe46b33}
+button{border:0;border-radius:15px;padding:14px 18px;font:900 14px inherit;cursor:pointer;transition:.15s;letter-spacing:.2px}
+button:hover{transform:translateY(-2px);filter:brightness(1.06)}button:active{transform:translateY(2px)}
+.btn-yellow{background:linear-gradient(#fff18a,#ffc844);color:#563713;box-shadow:0 5px 0 #b9792b,0 9px 14px #0003}
+.btn-blue{background:linear-gradient(#64edfa,#20b8d5);color:#06345b;box-shadow:0 5px 0 #08718e,0 9px 14px #0003}
+.btn-soft{background:#ffffff17;color:#eaffff;border:1px solid #b4faff66}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status{min-height:18px;color:#ffe98a;font-size:12px;font-weight:800}
+.hidden{display:none!important}
+.room-layout{display:grid;grid-template-columns:1.6fr .8fr;gap:18px;margin-top:22px}
+.room-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px;border-bottom:1px solid #9cf4ff33}
+.room-code{font-size:25px;letter-spacing:4px;color:#ffe46b;font-weight:1000}
+.arena{padding:20px;min-height:360px;background:linear-gradient(180deg,#0d5686,#0a376d 65%,#8ac7bb 65%,#d7c27c 100%);position:relative;overflow:hidden}
+.arena:before{content:"";position:absolute;inset:0 0 35% 0;background:radial-gradient(circle at 12% 25%,#ffffff28 0 4px,transparent 5px),radial-gradient(circle at 80% 15%,#ffffff25 0 5px,transparent 6px);background-size:100px 90px}
+.track-row{position:relative;z-index:1;margin:12px 0 18px}
+.track-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;color:#eaffff;margin-bottom:5px;text-shadow:0 2px 3px #003}
+.mini-track{height:45px;border-radius:13px;background:repeating-linear-gradient(90deg,#f5d38a 0 55px,#e9bd70 55px 110px);border:3px solid #ad7843;box-shadow:0 5px 0 #70421f;position:relative}
+.mini-track:after{content:"";position:absolute;inset:4px;border:2px dashed #fff9;border-radius:8px}
+.runner{position:absolute;left:0;top:-17px;font-size:39px;z-index:2;transition:left .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 2px #0005)}
+.finish-flag{position:absolute;right:3px;top:-10px;font-size:28px;z-index:3}
+.arena-footer{position:relative;z-index:1;color:#07315b;font-weight:1000;text-align:center;margin-top:20px;text-shadow:0 1px #fff8}
+.side{padding:20px}.side h3{margin:0 0 12px}.player-list{display:flex;flex-direction:column;gap:8px;max-height:270px;overflow:auto}
+.player{display:flex;align-items:center;gap:9px;padding:9px 11px;background:#ffffff12;border:1px solid #b4faff35;border-radius:12px;font-size:13px;font-weight:800}
+.player .avatar{font-size:24px}.player .score{margin-left:auto;color:#ffe46b}
+.question{margin-top:18px;padding:22px;background:linear-gradient(145deg,#fff8de,#ffe7a9);color:#18395c;border-radius:22px;box-shadow:0 7px 0 #b77a38}
+.question small{font-weight:1000;color:#a65a22;letter-spacing:1px}.question h3{font-size:20px;line-height:1.35;margin:8px 0 15px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{background:#fff;color:#174166;border:2px solid #f0c86f;box-shadow:0 4px 0 #d6a84c;text-align:left;min-height:56px}
+.answer.selected{background:#c8f6d9;border-color:#48b77a;box-shadow:0 4px 0 #29915a}
+.answer:disabled{opacity:.7;cursor:default;transform:none}
+.host-tools{display:grid;gap:10px;margin-top:14px}
+.notice{padding:12px;border-radius:13px;background:#ffffff13;border:1px solid #b4faff44;color:#d8faff;font-size:12px;line-height:1.5}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;margin-top:15px}
+.podium-card{text-align:center;padding:12px 6px;background:#ffffff14;border:1px solid #b4faff55;border-radius:15px}
+.podium-card .medal{font-size:30px}.podium-card strong{display:block;font-size:12px;overflow-wrap:anywhere}.podium-card small{color:#c8faff}
+footer{text-align:center;color:#a8e9f1;font-size:11px;padding:22px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.scene{min-height:270px}.room-layout{grid-template-columns:1fr}.intro{min-height:auto}}
+@media(max-width:520px){header{padding:14px}.brand h1{font-size:19px}.pill{display:none}main{padding:10px 12px 35px}.intro{padding:22px}.actions{padding:20px}.two,.answers{grid-template-columns:1fr}.arena{padding:14px}.room-head{padding:15px}}
+</style>
+</head>
+<body>
+<div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div><div class="bubble b4"></div>
+<header>
+ <div class="brand"><div class="brand-mark">🍔</div><div><h1>KRABBY PATTY DASH</h1><small>3D UNDERSEA ARCADE RACE</small></div></div>
+ <div class="pill">🌊 BIKINI BOTTOM • MULTIPLAYER</div>
+</header>
+<main>
+ <section id="lobby">
+  <div class="hero">
+   <div class="panel intro">
+    <span class="kicker">⭐ THE GREAT BIKINI BOTTOM RACE</span>
+    <h2>READY, SET,<br><span>KRABBY!</span></h2>
+    <p>Berlari melintasi Bikini Bottom, bawa Krabby Patty, jawab tantangan konflik kerja, dan jadilah yang pertama mencapai resep rahasia!</p>
+   </div>
+   <div class="panel scene">
+    <div class="sunbeam"></div><div class="coral c1">🪸</div><div class="coral c2">🌴</div><div class="pineapple">🍍</div>
+    <div class="race-platform"><div class="track"></div><div class="track-runner">🧽</div><div class="finish">🏁</div></div>
+    <div class="seabed"></div>
+   </div>
+  </div>
+  <div class="hero" style="margin-top:18px">
+   <div class="panel actions">
+    <h3>🎮 Mulai petualangan!</h3>
+    <p class="muted">Pilih peranmu. Maksimal 20 pemain dalam satu arena.</p>
+    <div class="two">
+     <button class="btn-yellow" id="showHost">👑 BUAT ROOM (HOST)</button>
+     <button class="btn-blue" id="showJoin">🏃 GABUNG ROOM</button>
+    </div>
+    <div id="hostForm" class="hidden">
+     <label>NAMA HOST / PEMANDU</label><input id="hostName" maxlength="18" placeholder="Contoh: Kak Intan">
+     <button class="btn-yellow" id="createRoom" style="width:100%;margin-top:12px">BUAT ARENA SEKARANG</button>
+    </div>
+    <div id="joinForm" class="hidden">
+     <label>KODE ROOM</label><input id="joinCode" maxlength="6" placeholder="Contoh: BIKINI" style="text-transform:uppercase">
+     <label>NAMA PEMAIN</label><input id="playerName" maxlength="18" placeholder="Nama kamu">
+     <label>PILIH KARAKTER</label>
+     <select id="character">
+      <option value="🧽">🧽 Sponge Cook</option><option value="⭐">⭐ Star Buddy</option><option value="🐙">🐙 Octo Cashier</option><option value="🐿️">🐿️ Squirrel Diver</option><option value="🦀">🦀 Crab Boss</option><option value="🦠">🦠 Tiny Trouble</option><option value="🐌">🐌 Speedy Snail</option><option value="🧜">🧜 Sea Hero</option>
+     </select>
+     <button class="btn-blue" id="joinRoom" style="width:100%;margin-top:12px">GABUNG BALAPAN</button>
+    </div>
+    <div id="lobbyStatus" class="status"></div>
+   </div>
+   <div class="panel actions">
+    <h3>🕹️ Cara bermain</h3>
+    <div class="notice">1. Host membuat room dan membagikan kode kepada peserta.</div>
+    <div class="notice">2. Peserta masuk melalui HP, pilih nama dan karakter.</div>
+    <div class="notice">3. Host menampilkan arena di layar utama dan membuka ronde.</div>
+    <div class="notice">4. Jawaban benar membuat karakter maju. Jawaban salah tetap di tempat.</div>
+    <div class="notice">5. Selesaikan 10 ronde untuk melihat podium juara!</div>
+   </div>
+  </div>
+ </section>
+ <section id="game" class="hidden">
+  <div class="room-head panel">
+   <div><div class="muted">KODE ARENA</div><div class="room-code" id="roomCodeText">------</div></div>
+   <div style="text-align:right"><div class="muted">RONDE</div><strong id="roundText" style="font-size:24px;color:#ffe46b">0 / 10</strong></div>
+   <button class="btn-soft" id="leaveRoom">Keluar</button>
+  </div>
+  <div class="room-layout">
+   <div>
+    <div class="panel">
+     <div class="room-head"><strong>🏁 BIKINI BOTTOM RACE TRACK</strong><span class="pill" id="playerCount">0 / 20 PEMAIN</span></div>
+     <div class="arena" id="arena">
+      <div id="trackList"></div>
+      <div class="arena-footer">🍍 KRUSTY KRAB FINISH LINE • 🏆 SECRET RECIPE</div>
+     </div>
+    </div>
+    <div id="questionArea" class="question hidden">
+     <small id="questionRound">ROUND 1</small><h3 id="questionText"></h3><div class="answers" id="answerButtons"></div>
+     <div id="answerStatus" class="muted" style="margin-top:12px;color:#81501e;font-weight:900"></div>
+    </div>
+    <div id="podiumArea" class="panel side hidden"><h3>🏆 THE WINNERS!</h3><div class="podium" id="podium"></div></div>
+   </div>
+   <aside class="panel side">
+    <h3>⭐ CREW LEADERBOARD</h3><div class="player-list" id="playerList"></div>
+    <div id="hostTools" class="host-tools hidden">
+     <div class="notice">Host controls: buka pertanyaan, lalu tutup ronde untuk menghitung progres semua pemain.</div>
+     <button class="btn-yellow" id="openQuestion">BUKA PERTANYAAN</button>
+     <button class="btn-blue" id="closeRound">TUTUP RONDE & UPDATE BALAPAN</button>
+     <button class="btn-soft" id="nextRound">RONDE BERIKUTNYA</button>
+    </div>
+    <div id="playerWaiting" class="notice hidden" style="margin-top:14px">Tunggu host membuka pertanyaan di layar utama ya!</div>
+   </aside>
+  </div>
+ </section>
+</main>
+<footer>Made for a classroom K3 learning game • 3D-inspired CSS arcade interface</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* FIREBASE CONFIG (sudah diisi dari Firebase Console project KrabbyPattyDash) */
+const firebaseConfig = {
+ apiKey: "AIzaSyDC3n-ukCMb6RBwqetrbTusTtG2xF0DXb4",
+ authDomain: "krabbypattydash.firebaseapp.com",
+ databaseURL: "https://krabbypattydash-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "krabbypattydash",
+ storageBucket: "krabbypattydash.firebasestorage.app",
+ messagingSenderId: "363728214108",
+ appId: "1:363728214108:web:cc1de5346ec146d125ee99"
+};
+
+const QUESTIONS = [
+ {q:"Rekan kerja berbeda pendapat tentang cara menyelesaikan pekerjaan. Apa respons paling tepat?",a:["Memaksakan cara sendiri","Mendengarkan alasan lalu mencari solusi bersama","Membiarkan konflik membesar","Mengadu ke semua rekan"],correct:1},
+ {q:"Dua pekerja saling menyalahkan setelah terjadi kesalahan. Apa langkah awal yang tepat?",a:["Mencari fakta dan mendengar kedua pihak","Langsung memberi hukuman","Memihak teman dekat","Mengabaikan masalah"],correct:0},
+ {q:"Target produksi tinggi membuat pekerja berselisih soal pembagian tugas. Strategi terbaik?",a:["Menghindari semua komunikasi","Membagi tugas secara sepihak","Bernegosiasi tentang beban dan prioritas kerja","Menyalahkan supervisor"],correct:2},
+ {q:"Seorang pekerja menyampaikan kritik dengan nada tinggi. Apa respons yang paling konstruktif?",a:["Membalas dengan nada lebih tinggi","Menghentikan diskusi selamanya","Menyebarkan ceritanya","Tetap tenang dan fokus pada masalah"],correct:3},
+ {q:"Konflik mulai mengganggu keselamatan kerja. Apa yang harus diprioritaskan?",a:["Menyelesaikan pekerjaan secepatnya","Mengendalikan risiko dan menghentikan tindakan tidak aman","Menunggu konflik selesai sendiri","Mencari siapa yang paling salah"],correct:1},
+ {q:"Kapan gaya menghindar dapat digunakan dalam manajemen konflik?",a:["Saat isu kecil dan perlu waktu menenangkan diri","Untuk semua masalah keselamatan","Agar masalah tidak pernah dibahas","Saat keputusan darurat dibutuhkan"],correct:0},
+ {q:"Dua bagian memiliki kebutuhan yang sama-sama penting. Pilihan paling ideal?",a:["Kompetisi tanpa diskusi","Mengalah tanpa pertimbangan","Kolaborasi mencari solusi yang memenuhi kebutuhan utama","Menunda tanpa batas"],correct:2},
+ {q:"Atasan menerima laporan konflik antarpekerja. Sikap yang tepat?",a:["Langsung percaya satu pihak","Membuka identitas pelapor ke semua orang","Menganggap konflik urusan pribadi","Bersikap objektif dan menjaga komunikasi"],correct:3},
+ {q:"Negosiasi yang sehat sebaiknya berfokus pada...",a:["Memenangkan argumen","Kepentingan dan solusi, bukan menyerang pribadi","Membuktikan siapa paling kuat","Menghindari kesepakatan tertulis"],correct:1},
+ {q:"Setelah solusi konflik disepakati, tindakan berikutnya adalah...",a:["Menganggap masalah pasti selesai","Tidak perlu evaluasi","Memantau pelaksanaan dan mengevaluasi hasil","Menyalahkan pihak yang kurang setuju"],correct:2}
+];
+
+let db=null, roomRef=null, roomCode=null, myId=null, isHost=false, roomData=null, selectedAnswer=null, currentQuestion=null;
+const $=id=>document.getElementById(id);
+function firebaseReady(){
+ if(firebaseConfig.apiKey.startsWith("ISI_") || firebaseConfig.databaseURL.includes("ISI_")) return false;
+ try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);db=firebase.database();return true}catch(e){console.error(e);return false}
+}
+function status(msg){$("lobbyStatus").textContent=msg}
+function show(which){$("hostForm").classList.toggle("hidden",which!=="host");$("joinForm").classList.toggle("hidden",which!=="join");status("")}
+$("showHost").onclick=()=>show("host");$("showJoin").onclick=()=>show("join");
+function makeId(){return "p"+Math.random().toString(36).slice(2,10)}
+function makeCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function enterGame(){ $("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("roomCodeText").textContent=roomCode;$("hostTools").classList.toggle("hidden",!isHost);$("playerWaiting").classList.toggle("hidden",isHost);}
+function bindRoom(){
+ roomRef.on("value",snap=>{if(!snap.exists())return;roomData=snap.val();renderRoom()});
+}
+$("createRoom").onclick=()=>{
+ if(!firebaseReady()){status("Isi konfigurasi Firebase dulu sebelum membuat room.");return}
+ isHost=true;myId=makeId();roomCode=makeCode();roomRef=db.ref("krabbyDashRooms/"+roomCode);
+ const hostName=$("hostName").value.trim()||"Host";
+ roomRef.set({createdAt:Date.now(),status:"lobby",round:0,questionOpen:false,players:{[myId]:{name:hostName,avatar:"🦀",progress:0,score:0,isHost:true}},answers:{}})
+ .then(()=>{enterGame();bindRoom()}).catch(e=>status("Gagal membuat room: "+e.message));
+};
+$("joinRoom").onclick=()=>{
+ if(!firebaseReady()){status("Firebase belum dikonfigurasi. Host perlu mengisi firebaseConfig.");return}
+ roomCode=$("joinCode").value.trim().toUpperCase();const name=$("playerName").value.trim();const avatar=$("character").value;
+ if(!roomCode||!name){status("Isi kode room dan nama dulu ya.");return}
+ isHost=false;myId=makeId();roomRef=db.ref("krabbyDashRooms/"+roomCode);
+ roomRef.once("value").then(s=>{
+  if(!s.exists()){status("Room tidak ditemukan. Cek kembali kodenya.");return}
+  const players=s.val().players||{};
+  if(Object.keys(players).length>=20){status("Room sudah penuh (maksimal 20 pemain).");return}
+  return roomRef.child("players/"+myId).set({name,avatar,progress:0,score:0,isHost:false}).then(()=>{enterGame();bindRoom()});
+ }).catch(e=>status("Tidak bisa bergabung: "+e.message));
+};
+function renderRoom(){
+ if(!roomData)return;
+ const players=Object.entries(roomData.players||{}).map(([id,p])=>({...p,id})).sort((a,b)=>(b.progress||0)-(a.progress||0)||(b.score||0)-(a.score||0));
+ $("roundText").textContent=(roomData.round||0)+" / 10";$("playerCount").textContent=players.length+" / 20 PEMAIN";
+ $("trackList").innerHTML=players.map(p=>`<div class="track-row"><div class="track-label"><span>${esc(p.avatar)} ${esc(p.name)}</span><span>${p.progress||0}/10</span></div><div class="mini-track"><span class="runner" style="left:calc(${Math.min(94,(p.progress||0)*9.4)}% - 4px)">${esc(p.avatar)}</span><span class="finish-flag">🏁</span></div></div>`).join("")||'<div class="muted">Menunggu pemain bergabung...</div>';
+ $("playerList").innerHTML=players.map((p,i)=>`<div class="player"><span class="avatar">${esc(p.avatar)}</span><span>${i+1}. ${esc(p.name)}</span><span class="score">${p.score||0} ⭐</span></div>`).join("");
+ $("questionArea").classList.toggle("hidden",!roomData.questionOpen||isHost);
+ $("playerWaiting").classList.toggle("hidden",isHost||roomData.questionOpen||roomData.status==="finished");
+ $("openQuestion").disabled=!!roomData.questionOpen||(roomData.round||0)>=10;
+ $("closeRound").disabled=!roomData.questionOpen;
+ $("nextRound").disabled=!!roomData.questionOpen||(roomData.round||0)>=10;
+ if(roomData.questionOpen && !isHost)renderQuestion(roomData.round-1);
+ if(roomData.status==="finished" || players.some(p=>(p.progress||0)>=10)){renderPodium(players);$("podiumArea").classList.remove("hidden")}else $("podiumArea").classList.add("hidden");
+}
+function renderQuestion(index){
+ currentQuestion=QUESTIONS[index];if(!currentQuestion)return;
+ $("questionRound").textContent="CHALLENGE "+(index+1)+" / 10";$("questionText").textContent=currentQuestion.q;
+ const prior=roomData.answers&&roomData.answers[myId];
+ $("answerButtons").innerHTML=currentQuestion.a.map((a,i)=>`<button class="answer ${prior&&prior.choice===i?"selected":""}" ${prior?"disabled":""} data-choice="${i}">${String.fromCharCode(65+i)}. ${esc(a)}</button>`).join("");
+ $("answerStatus").textContent=prior?"Jawaban sudah dikirim! Tunggu host menutup ronde.":"Pilih satu jawaban. Jawaban tidak bisa diubah.";
+ document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>submitAnswer(Number(b.dataset.choice)));
+}
+function submitAnswer(choice){
+ if(!roomRef||!roomData||!roomData.questionOpen||roomData.answers?.[myId])return;
+ roomRef.child("answers/"+myId).set({choice,correct:choice===currentQuestion.correct,at:Date.now()})
+ .then(()=>$("answerStatus").textContent="Jawaban terkirim! Semangat, racer! 🫧")
+ .catch(e=>$("answerStatus").textContent="Gagal mengirim: "+e.message);
+}
+$("openQuestion").onclick=()=>{
+ const next=(roomData.round||0)+1;if(next>10)return;
+ roomRef.update({round:next,questionOpen:true,answers:{},status:"playing"});
+};
+$("closeRound").onclick=async()=>{
+ if(!roomData||!roomData.questionOpen)return;
+ const q=QUESTIONS[(roomData.round||1)-1],players=roomData.players||{},answers=roomData.answers||{},updates={questionOpen:false};
+ Object.entries(players).forEach(([id,p])=>{
+  if(id===myId&&p.isHost)return;
+  const ans=answers[id];if(ans&&ans.choice===q.correct){updates["players/"+id+"/progress"]=Math.min(10,(p.progress||0)+1);updates["players/"+id+"/score"]=(p.score||0)+10}
+ });
+ await roomRef.update(updates);
+};
+$("nextRound").onclick=()=>{if((roomData.round||0)>=10){roomRef.update({status:"finished"});return}if(!roomData.questionOpen)roomRef.update({status:"waiting"})};
+function renderPodium(players){
+ const top=players.slice().sort((a,b)=>(b.progress||0)-(a.progress||0)||(b.score||0)-(a.score||0)).slice(0,3),medals=["🥇","🥈","🥉"];
+ $("podium").innerHTML=top.map((p,i)=>`<div class="podium-card"><div class="medal">${medals[i]}</div><strong>${esc(p.avatar)} ${esc(p.name)}</strong><small>${p.progress||0}/10 langkah</small></div>`).join("");
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("leaveRoom").onclick=()=>{if(roomRef&&myId)roomRef.child("players/"+myId).remove();location.reload()};
+</script>
+</body>
+</html>
